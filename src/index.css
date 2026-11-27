@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   LOWVENOM DESIGN TOKENS & TYPOGRAPHY SYSTEM
+   Manual de Identidade · "Rock & Elegance"
+   ========================================================================== */
+
+:root {
+  /* Core Palette Tokens */
+  --lv-green: #0F3D2E;       /* Verde Serpente: cor de marca, destaque, botões primários */
+  --lv-green-deep: #09271D;  /* Variação mais escura para hover/marca de água */
+  --lv-gold: #B38B3E;        /* Dourado Velho: APENAS detalhes (filetes 1px, molduras, ícones) */
+  --lv-gold-muted: rgba(179, 139, 62, 0.35);
+  --lv-ink: #231F20;         /* Preto Tinta: texto em fundo claro, superfícies sec. */
+  --lv-black: #0A0A0A;       /* Preto Profundo: fundo principal escuro */
+  --lv-surface: #121111;     /* Superfície escura elevada (+4% luminância) */
+  --lv-white: #FFFFFF;       /* Branco puro: texto primário em fundo escuro */
+  --lv-cream: #F4EFE3;       /* Creme: secções alternadas e etiquetas */
+  --lv-cream-muted: #524C4A; /* Texto secundário em fundo creme (AA >= 4.5:1) */
+  --lv-grey: #9D9E9E;        /* Cinza: texto secundário em fundo escuro (AA >= 4.5:1) */
+  --lv-amber: #F7AA47;       /* Âmbar: EXCLUSIVO para variante monocromática do logo em merch. NUNCA UI */
+
+  /* Typography Families */
+  --lv-font-display: 'New Rocker', Georgia, serif;
+  --lv-font-editorial: 'Cormorant Garamond', Georgia, serif;
+  --lv-font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Fluid Type Scale */
+  --lv-text-xs: 0.75rem;                      /* 12px */
+  --lv-text-sm: 0.875rem;                     /* 14px */
+  --lv-text-base: 1rem;                       /* 16px */
+  --lv-text-lg: 1.125rem;                     /* 18px */
+  --lv-text-xl: clamp(1.25rem, 1.5vw, 1.5rem);        /* 24px */
+  --lv-text-2xl: clamp(1.5rem, 2.2vw, 2rem);          /* 32px */
+  --lv-text-3xl: clamp(2rem, 3.2vw, 3rem);            /* 48px */
+  --lv-text-hero: clamp(2.75rem, 5.5vw, 4.75rem);     /* 44px - 76px */
+
+  /* Radii & Spacing */
+  --lv-radius-none: 0px;
+  --lv-radius-sharp: 2px;
+  --lv-radius-soft: 4px;
+  --lv-ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--lv-font-sans);
+    background-color: var(--lv-black);
+    color: var(--lv-white);
+  }
+
+  body {
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Acessibilidade: foco visível com anel dourado fino */
+  :focus-visible {
+    outline: 2px solid var(--lv-gold);
+    outline-offset: 3px;
+  }
+
+  /* Tabular numbers para preços, tabelas de medidas e contadores */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Font utility helpers */
+.font-rocker {
+  font-family: var(--lv-font-display);
+  font-weight: 400;
+  letter-spacing: 0.015em;
+}
+
+.font-editorial {
+  font-family: var(--lv-font-editorial);
+}
+
+.font-sans-ui {
+  font-family: var(--lv-font-sans);
+}
+
+/* Custom hairline double gold frame helper */
+.lv-double-frame {
+  position: relative;
+  border: 1px solid var(--lv-gold);
+}
+
+.lv-double-frame::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(179, 139, 62, 0.55);
+  pointer-events: none;
+}
+
+/* Subtle film grain texture (restrained, non-grunge) */
+.lv-film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* SVG Hero Stroke Draw Animation (runs once on mount) */
+@keyframes lvDrawStroke {
+  0% {
+    stroke-dashoffset: 900;
+    opacity: 0.15;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.lv-serpent-draw {
+  stroke-dasharray: 900;
+  stroke-dashoffset: 900;
+  animation: lvDrawStroke 1.8s var(--lv-ease-silk) forwards;
+}
+
+/* Respect prefers-reduced-motion strictly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .lv-serpent-draw {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
